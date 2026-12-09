@@ -100,10 +100,9 @@ define view ZEVO_C_PurchRequisitionItem
       ExtDesiredSupplierForPurg,
       ExtFixedSupplierForPurg,
       ExtMaterialForPurg,
-      RequestedQuantity,
-      BaseUnit,
       // S/4 2023 (108): PurReqnPriceQuantity, IsPurReqnCmplt, PurReqnItemBlockingReasonText,
-      // InventorySpecialStockType, QuotaArrangement, QuotaArrangementItem not on this DEX
+      // InventorySpecialStockType, QuotaArrangement, QuotaArrangementItem not on this DEX;
+      // FPS02 also omits RequestedQuantity and BaseUnit
       _PurchaseOrderItem,
       _PurchaseContractItem,
       _Supplier
