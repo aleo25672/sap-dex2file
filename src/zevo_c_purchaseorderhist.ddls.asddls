@@ -26,7 +26,7 @@ define view ZEVO_C_PurchaseOrderHist
       IsCompletelyDelivered,
       ReferenceDocumentFiscalYear,
       ReferenceDocument,
-      ReferenceDocumentItem,
+      // S/4 2023 FPS02 (108): ReferenceDocumentItem not on C_PurchaseOrderHistoryDEX
       Material,
       Plant,
       RvslofGoodsReceiptIsAllowed,

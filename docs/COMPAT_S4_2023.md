@@ -32,6 +32,7 @@ If `SRVB` is missing or import fails on a fresh system:
 | `ZEVO_M_BPCustomer` | `I_BusinessPartnerCustomerDEX` | `I_BusinessPartnerCustomer` (slimmer fields) |
 | `ZEVO_M_BPSupplier` | `I_BusinessPartnerSupplierDEX` | `I_BusinessPartnerSupplier` (slimmer fields) |
 | `ZEVO_C_PurchRequisitionItem` | full DEX field list | omit 108-missing qty/block/quota fields |
+| `ZEVO_C_PurchaseOrderHist` | full `C_PurchaseOrderHistoryDEX` list | omit `ReferenceDocumentItem` (absent on 2023 FPS02) |
 | `ZEVO_O_OutboundDelivery` | `C_OutboundDeliveryDEX` | `I_DeliveryDocument` (`where` category `J`; key aliased) |
 | `ZEVO_O_BillingDocumentItem` | `I_BillingDocumentItemDEX` | `C_BillingDocumentItemBasicDEX` (no `CreatedByUser` on item) |
 | Sales contract / SO item / schedule | org + partner fields | those columns omitted (not on local CDS) |
