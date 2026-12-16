@@ -229,7 +229,7 @@ def main() -> None:
         "This guide defines the contract for any external application, ETL pipeline, or integration "
         "calling the ZEVO OData V4 services on SAP S/4HANA. The five services are read-only, typed "
         "OData V4 Web APIs built on classic CDS views with explicit field lists and one-way "
-        "associations. They are separate from the generic OData V2 wrapper (ZEVO_CDS_EXTRACT_SRV / ExtractCds).",
+        "associations.",
     )
     add_para(
         doc,
@@ -238,8 +238,64 @@ def main() -> None:
         "pagination, incremental delta watermarks, and client-side joins across service bindings.",
     )
 
-    # 2. Service catalog
-    doc.add_heading("2. Service catalog and base URLs", level=1)
+    # 2. Business description
+    doc.add_heading("2. What the services provide", level=1)
+    add_para(
+        doc,
+        "The five services are a read-only view of what is already posted in S/4HANA. "
+        "A calling application uses them to read purchasing, sales, the accounting journal, "
+        "business partners and products, and the company structure. It does not create or "
+        "change documents in SAP.",
+    )
+    add_para(doc, "Purchasing — ZEVO_C2P", bold=True, space_after=4)
+    add_para(
+        doc,
+        "The buy side of the company. Requisitions, purchasing contracts, purchase orders, "
+        "goods receipts, and supplier invoices, with the supplier named on each document. "
+        "From this service an application can follow what was ordered, what arrived, and "
+        "what the supplier billed.",
+    )
+    add_para(doc, "Sales — ZEVO_C2C", bold=True, space_after=4)
+    add_para(
+        doc,
+        "The sell side of the company. Sales contracts, sales-order items, outbound deliveries, "
+        "customer billing, and goods issues, with the customer named on each document. "
+        "From this service an application can follow what was sold, what was shipped, and "
+        "what the customer was billed.",
+    )
+    add_para(doc, "Accounting journal — ZEVO_GENERALLEDGER", bold=True, space_after=4)
+    add_para(
+        doc,
+        "The general ledger. Each posted line carries the company, the account, the amount, "
+        "the dates, and the business document that created the posting. An application uses "
+        "it to match purchases and sales to the books, to follow open items through to payment, "
+        "and to read the ledger for a company and a period.",
+    )
+    add_para(doc, "Partners and products — ZEVO_MD", bold=True, space_after=4)
+    add_para(
+        doc,
+        "Who the company trades with, and what it buys and sells. The full business partner, "
+        "the supplier and customer records, bank details, and the product. Purchasing and sales "
+        "documents carry the partner number and a short name. This service is where the "
+        "application reads the complete partner, the bank account, and the product master.",
+    )
+    add_para(doc, "Company structure — ZEVO_ORG", bold=True, space_after=4)
+    add_para(
+        doc,
+        "How the company is organized. Company codes, plants, storage locations, cost centers, "
+        "profit centers, and the purchasing and sales organizations, including which plant "
+        "belongs to which company and which sales area covers which plant.",
+    )
+    add_para(
+        doc,
+        "A complete reading of one business event uses more than one service. The operational "
+        "document comes from purchasing or sales, the partner and product from master data, "
+        "the plant and company from the organization service, and the financial effect from "
+        "the general ledger. The application joins those results itself. Section 9 lists the keys.",
+    )
+
+    # 3. Service catalog
+    doc.add_heading("3. Service catalog and base URLs", level=1)
     add_para(
         doc,
         "Every ZEVO OData V4 service follows the same SAP Gateway Web API URL pattern. Replace "
@@ -292,7 +348,7 @@ def main() -> None:
     )
 
     # 3. HTTP, Auth, Headers
-    doc.add_heading("3. HTTP, authentication, and headers", level=1)
+    doc.add_heading("4. HTTP, authentication, and headers", level=1)
     add_table(
         doc,
         ["Requirement", "What the caller must do"],
@@ -308,7 +364,7 @@ def main() -> None:
     )
 
     # 4. Query options
-    doc.add_heading("4. OData V4 query options", level=1)
+    doc.add_heading("5. OData V4 query options", level=1)
     add_table(
         doc,
         ["Option", "Rule / Syntax", "Example"],
@@ -329,7 +385,7 @@ def main() -> None:
     )
 
     # 5. Pagination and volume control
-    doc.add_heading("5. Pagination and mandatory volume filters", level=1)
+    doc.add_heading("6. Pagination and mandatory volume filters", level=1)
     add_para(
         doc,
         "Never issue an unbounded GET against a transactional entity set. The caller must enforce "
@@ -355,7 +411,7 @@ def main() -> None:
     )
 
     # 6. Delta / incremental extraction
-    doc.add_heading("6. Incremental (delta) extraction", level=1)
+    doc.add_heading("7. Incremental (delta) extraction", level=1)
     add_para(
         doc,
         "The OData V4 services are stateless; delta tracking is caller-managed. Use the annotated "
@@ -382,9 +438,9 @@ def main() -> None:
     )
 
     # 7. Service-by-service reference
-    doc.add_heading("7. Service-by-service entity and navigation reference", level=1)
+    doc.add_heading("8. Service-by-service entity and navigation reference", level=1)
 
-    doc.add_heading("7.1 ZEVO_C2P (Contract-to-Payment)", level=2)
+    doc.add_heading("8.1 ZEVO_C2P (Contract-to-Payment)", level=2)
     add_table(
         doc,
         ["Entity set", "Navigations ($expand)", "Caller notes"],
@@ -404,7 +460,7 @@ def main() -> None:
         ],
     )
 
-    doc.add_heading("7.2 ZEVO_C2C (Contract-to-Cash)", level=2)
+    doc.add_heading("8.2 ZEVO_C2C (Contract-to-Cash)", level=2)
     add_table(
         doc,
         ["Entity set", "Navigations ($expand)", "Caller notes"],
@@ -421,7 +477,7 @@ def main() -> None:
         ],
     )
 
-    doc.add_heading("7.3 ZEVO_GENERALLEDGER (General Ledger)", level=2)
+    doc.add_heading("8.3 ZEVO_GENERALLEDGER (General Ledger)", level=2)
     add_table(
         doc,
         ["Entity set", "Navigations ($expand)", "Caller notes"],
@@ -434,7 +490,7 @@ def main() -> None:
         ],
     )
 
-    doc.add_heading("7.4 ZEVO_MD (Master Data)", level=2)
+    doc.add_heading("8.4 ZEVO_MD (Master Data)", level=2)
     add_table(
         doc,
         ["Entity set", "Navigations ($expand)", "Caller notes"],
@@ -448,7 +504,7 @@ def main() -> None:
         ],
     )
 
-    doc.add_heading("7.5 ZEVO_ORG (Organizational Structure)", level=2)
+    doc.add_heading("8.5 ZEVO_ORG (Organizational Structure)", level=2)
     add_para(
         doc,
         "Exposes 15 master entity sets (ControllingArea, CompanyCode, CostCenter, ProfitCenter, "
@@ -461,7 +517,7 @@ def main() -> None:
     bullet(doc, "Plant → CompanyCode resolution: GET {org}/Plant?$expand=_ValuationArea($expand=_CompanyCode).")
 
     # 8. Cross-service joins
-    doc.add_heading("8. Cross-service joins (client-side)", level=1)
+    doc.add_heading("9. Cross-service joins (client-side)", level=1)
     add_para(
         doc,
         "OData V4 does not allow $expand across separate service bindings. A calling application "
@@ -484,7 +540,7 @@ def main() -> None:
     )
 
     # 9. Release and compatibility differences
-    doc.add_heading("9. Release and branch compatibility differences", level=1)
+    doc.add_heading("10. Release and branch compatibility differences", level=1)
     add_para(
         doc,
         "Field availability depends on the S/4HANA release and the Git branch deployed to the target "
@@ -501,7 +557,7 @@ def main() -> None:
     )
 
     # 10. Error handling
-    doc.add_heading("10. Error handling and common pitfalls", level=1)
+    doc.add_heading("11. Error handling and common pitfalls", level=1)
     add_table(
         doc,
         ["Symptom / HTTP status", "Likely cause", "What the caller should do"],
@@ -516,7 +572,7 @@ def main() -> None:
     )
 
     # 11. Checklist & Rebuild
-    doc.add_heading("11. Pre-flight checklist and document rebuild", level=1)
+    doc.add_heading("12. Pre-flight checklist and document rebuild", level=1)
     numbered(
         doc,
         [
@@ -525,7 +581,7 @@ def main() -> None:
             "Enforce $top and @odata.nextLink (or $orderby + $skip) on every collection call.",
             "Apply mandatory scope filters on GLAccountLineItem and GoodsMovementDocument.",
             "Persist delta watermarks per entity set and upsert by OData key fields.",
-            "Implement client-side joins across bindings using the key matrix in Section 8.",
+            "Implement client-side joins across bindings using the key matrix in Section 9.",
         ],
     )
     add_para(
