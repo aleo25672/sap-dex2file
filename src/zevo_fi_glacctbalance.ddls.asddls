@@ -28,21 +28,12 @@ define view ZEVO_FI_GLAcctBalance
       ChartOfAccounts,
       CompanyCodeCurrency,
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      sum( DebitAmountInCoCodeCrcy )  as DebitAmountInCoCodeCrcy,
+      @DefaultAggregation: #SUM
+      DebitAmountInCoCodeCrcy,
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      sum( CreditAmountInCoCodeCrcy ) as CreditAmountInCoCodeCrcy,
-      // Ending balance is not summed. I_GLAcctBalanceCube needs a last-value
-      // aggregation on FiscalPeriodDate, which this extract does not do.
+      @DefaultAggregation: #SUM
+      CreditAmountInCoCodeCrcy,
       _CompanyCode,
       _SourceLedger,
       _GLAccount
 }
-group by
-  Ledger,
-  CompanyCode,
-  FiscalYear,
-  SourceLedger,
-  FiscalPeriod,
-  GLAccount,
-  ChartOfAccounts,
-  CompanyCodeCurrency
