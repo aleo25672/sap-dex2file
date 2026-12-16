@@ -1170,6 +1170,8 @@ Typed **OData V4 Web API** for G/L journal lines (`I_GLAccountLineItemRawData`) 
 
 Eclipse / abapGit / ADT habits match **[C2P](#odata-v4-c2p-service-zevo_c2p)** (sections A–C). Use binding name **`ZEVO_GENERALLEDGER`** and activate all **`ZEVO_FI_*`** + the SRVD.
 
+> **Note — suspended addition:** a trial-balance entity (`GLAccountBalance`, from `I_GLAcctBalanceCube`) is being added on `compat/s4-2023-fps02` only. It is not on this branch. Debit and credit are summed by company, ledger, source ledger, account, and period, for a posting-date range the caller passes. Ending balance is not exposed yet. Each other release needs its own activation test before this entity is copied here, the same way as the extra journal-line fields.
+
 ### Entity sets (8)
 
 | Entity set (OData) | Z CDS (`ZEVO_FI_*`) | Source CDS |
