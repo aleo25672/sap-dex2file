@@ -77,7 +77,7 @@ define view ZEVO_FI_GLAcctLineItem
       OffsettingAccountType,
       OrderID,
       WBSElementInternalID,
-      ProfitabilitySegment,
+      // S/4 2023 FPS02 (108): ProfitabilitySegment not on I_GLAccountLineItemRawData
       FixedAsset,
       MasterFixedAsset,
       Product,
