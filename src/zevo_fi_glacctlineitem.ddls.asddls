@@ -13,6 +13,8 @@ define view ZEVO_FI_GLAcctLineItem
    and $projection.GLAccount = _GLAccount.GLAccount
   association [0..1] to ZEVO_FI_Ledger as _Ledger
     on $projection.SourceLedger = _Ledger.Ledger
+  association [0..1] to ZEVO_FI_LedgerSourceLedger as _SourceLedger
+    on $projection.SourceLedger = _SourceLedger.SourceLedger
   association [0..1] to ZEVO_FI_AccountingDocType as _AccountingDocType
     on $projection.AccountingDocumentType = _AccountingDocType.AccountingDocumentType
   association [0..1] to ZEVO_FI_HouseBank as _HouseBank
@@ -71,6 +73,7 @@ define view ZEVO_FI_GLAcctLineItem
       _CompanyCode,
       _GLAccount,
       _Ledger,
+      _SourceLedger,
       _AccountingDocType,
       _HouseBank
 }
