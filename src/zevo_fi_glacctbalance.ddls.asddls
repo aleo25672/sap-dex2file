@@ -5,8 +5,8 @@
 @ObjectModel.usageType: { serviceQuality: #D, sizeCategory: #XXL, dataClass: #TRANSACTIONAL }
 define view ZEVO_FI_GLAcctBalance
   with parameters
-    P_FromPostingDate : abap.dats,
-    P_ToPostingDate   : abap.dats
+    P_FromPostingDate : budat,
+    P_ToPostingDate   : budat
   as select from I_GLAcctBalanceCube(
                    P_FromPostingDate: $parameters.P_FromPostingDate,
                    P_ToPostingDate:   $parameters.P_ToPostingDate )
