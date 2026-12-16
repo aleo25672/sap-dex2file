@@ -9,7 +9,7 @@ This is **not** `ZEVO_C2P` (P2P graph) and **not** the V2 `ExtractCds` wrapper. 
 | Service definition | `ZEVO_GENERALLEDGER` (`zevo_generalledger.srvd.*`) |
 | Service binding | `ZEVO_GENERALLEDGER` — **OData V4 — Web API** (`src/zevo_generalledger.srvb.xml`); abapGit ≥ 1.133.0 (root README prerequisite) |
 | CDS form | Classic `define view`, explicit fields, one-way associations |
-| Activation notes | `GLAccount` cast to `abap.char(10)` (SAKO search-help). `GLAccountType` aliased to `GLAccountTypeCode` (OData V4 EDM clash with entity type `GLAccountType`). `I_GLAccount` is company-code dependent — keys include `CompanyCode` so `_GLAccount` expand stays 0..1. No direct `Ledger` column on this stack — use key `SourceLedger` and nav `_Ledger`. `I_HouseBank` / `I_ProfitCenter` omit fields not on the local CDS. |
+| Activation notes | `GLAccount` cast to `abap.char(10)` (SAKO search-help). `GLAccountType` aliased to `GLAccountTypeCode` (OData V4 EDM clash with entity type `GLAccountType`). `I_GLAccount` is company-code dependent — keys include `CompanyCode` so `_GLAccount` expand stays 0..1. No direct `Ledger` column on this stack — use key `SourceLedger`. `_Ledger` resolves the leading ledger only; for extension ledgers use `_SourceLedger` (see Navigations). `I_HouseBank` / `I_ProfitCenter` omit fields not on the local CDS. |
 
 ---
 
@@ -23,6 +23,7 @@ This is **not** `ZEVO_C2P` (P2P graph) and **not** the V2 `ExtractCds` wrapper. 
 | `CostCenter` | `ZEVO_FI_CostCenter` | `I_CostCenter` |
 | `ProfitCenter` | `ZEVO_FI_ProfitCenter` | `I_ProfitCenter` |
 | `Ledger` | `ZEVO_FI_Ledger` | `I_Ledger` |
+| `LedgerSourceLedger` | `ZEVO_FI_LedgerSourceLedger` | `I_LedgerSourceLedger` |
 | `AccountingDocType` | `ZEVO_FI_AccountingDocType` | `I_AccountingDocumentType` |
 | `HouseBank` | `ZEVO_FI_HouseBank` | `I_HouseBank` |
 
@@ -32,7 +33,8 @@ This is **not** `ZEVO_C2P` (P2P graph) and **not** the V2 `ExtractCds` wrapper. 
 |-----|-----|
 | `_CompanyCode` | company master |
 | `_GLAccount` | G/L account (company + chart + account) |
-| `_Ledger` | ledger (`SourceLedger`) |
+| `_Ledger` | ledger master (`SourceLedger` = `Ledger`); does not resolve extension ledgers |
+| `_SourceLedger` | source ledger (`SourceLedger`); use for extension ledgers |
 | `_AccountingDocType` | journal document type (BLART) |
 | `_HouseBank` | house bank (company + house bank) |
 
