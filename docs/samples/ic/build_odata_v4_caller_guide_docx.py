@@ -267,9 +267,11 @@ def main() -> None:
     add_para(
         doc,
         "The general ledger. Each posted line carries the company, the account, the amount, "
-        "the dates, and the business document that created the posting. An application uses "
-        "it to match purchases and sales to the books, to follow open items through to payment, "
-        "and to read the ledger for a company and a period.",
+        "the dates, the source ledger, and the business document that created the posting. "
+        "An application uses it to match purchases and sales to the books, to follow open "
+        "items through to payment, and to read the ledger for a company and a period. "
+        "Lines on an extension ledger are read through the source-ledger master, not the "
+        "leading-ledger master.",
     )
     add_para(doc, "Partners and products — ZEVO_MD", bold=True, space_after=4)
     add_para(
@@ -482,11 +484,13 @@ def main() -> None:
         doc,
         ["Entity set", "Navigations ($expand)", "Caller notes"],
         [
-            ["GLAccountLineItem", "_CompanyCode, _GLAccount, _Ledger, _AccountingDocType, _HouseBank", "Key uses SourceLedger (not Ledger). Always filter CompanyCode, FiscalYear, SourceLedger, date. CostCenter/ProfitCenter are scalar fields only (no $expand)."],
+            ["GLAccountLineItem", "_CompanyCode, _GLAccount, _Ledger, _SourceLedger, _AccountingDocType, _HouseBank", "Key uses SourceLedger. Always filter CompanyCode, FiscalYear, SourceLedger, date. CostCenter and ProfitCenter are fields only (no $expand)."],
             ["CompanyCode", "—", "FI-local company master."],
             ["GLAccount", "—", "Keys include CompanyCode + ChartOfAccounts + GLAccount."],
             ["CostCenter / ProfitCenter", "—", "Separate lookup (time-dependent keys)."],
-            ["Ledger / AccountingDocType / HouseBank", "—", "FI reference masters."],
+            ["Ledger", "—", "Leading-ledger master. Expand _Ledger from the line. Does not resolve extension ledgers."],
+            ["LedgerSourceLedger", "—", "Source-ledger master (I_LedgerSourceLedger). Expand _SourceLedger from the line when SourceLedger is an extension ledger."],
+            ["AccountingDocType / HouseBank", "—", "FI reference masters."],
         ],
     )
 
