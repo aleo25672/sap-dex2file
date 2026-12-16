@@ -1170,7 +1170,12 @@ Typed **OData V4 Web API** for G/L journal lines (`I_GLAccountLineItemRawData`) 
 
 Eclipse / abapGit / ADT habits match **[C2P](#odata-v4-c2p-service-zevo_c2p)** (sections A–C). Use binding name **`ZEVO_GENERALLEDGER`** and activate all **`ZEVO_FI_*`** + the SRVD.
 
-> **Note — suspended addition:** a trial-balance entity (`GLAccountBalance`, from `I_GLAcctBalanceCube`) is being added on `compat/s4-2023-fps02` only. It is not on this branch. Debit and credit are summed by company, ledger, source ledger, account, and period, for a posting-date range the caller passes. Ending balance is not exposed yet. Each other release needs its own activation test before this entity is copied here, the same way as the extra journal-line fields.
+> **Note — suspended additions, on `compat/s4-2023-fps02` only:**
+>
+> - **Extra journal-line fields.** `ZEVO_FI_GLAcctLineItem` exposes 17 more fields there: reversal, item text, assignment, value date, asset, product, sales document, and invoice reference. `ProfitabilitySegment` is removed on S/4HANA 2023 FPS02.
+> - **Trial balance.** `GLAccountBalance` (from `I_GLAcctBalanceCube`) sums debit and credit by company, ledger, source ledger, account, and period, for a posting-date range the caller passes. Ending balance is not exposed.
+>
+> Neither addition is on this branch. Each other release needs its own activation test before either one is copied here.
 
 ### Entity sets (8)
 
