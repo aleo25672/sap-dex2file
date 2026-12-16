@@ -216,8 +216,8 @@ def main() -> None:
     meta = doc.add_paragraph()
     meta.paragraph_format.space_after = Pt(12)
     run = meta.add_run(
-        "Services: ZEVO_C2P · ZEVO_C2C · ZEVO_GENERALLEDGER · ZEVO_MD · ZEVO_ORG\n"
-        "Protocol: Read-only SAP S/4HANA OData V4 Web API (srvd_a2x)\n"
+        "Release: the full ZEVO stack on branch main (S/4HANA 2025)\n"
+        "Services: ZEVO_C2P · ZEVO_C2C · ZEVO_GENERALLEDGER · ZEVO_MD · ZEVO_ORG (OData V4), C_TRIALBALANCE_CDS (OData V2, SAP standard)\n"
         "Repository: aleo25672/sap-dex2file"
     )
     set_run_font(run, size=10, color=META)
@@ -227,9 +227,9 @@ def main() -> None:
     add_para(
         doc,
         "This guide defines the contract for any external application, ETL pipeline, or integration "
-        "calling the ZEVO OData V4 services on SAP S/4HANA. The five services are read-only, typed "
-        "OData V4 Web APIs built on classic CDS views with explicit field lists and one-way "
-        "associations.",
+        "calling the ZEVO OData V4 services on SAP S/4HANA 2025. The five ZEVO services are read-only, "
+        "typed OData V4 Web APIs built on classic CDS views with explicit field lists and one-way "
+        "associations. The trial balance is read from SAP's standard V2 service C_TRIALBALANCE_CDS (section 8.6).",
     )
     add_para(
         doc,
@@ -267,11 +267,9 @@ def main() -> None:
     add_para(
         doc,
         "The general ledger. Each posted line carries the company, the account, the amount, "
-        "the dates, the source ledger, and the business document that created the posting. "
+        "the dates, and the business document that created the posting. "
         "An application uses it to match purchases and sales to the books, to follow open "
-        "items through to payment, and to read the ledger for a company and a period. "
-        "Lines on an extension ledger are read through the source-ledger master, not the "
-        "leading-ledger master.",
+        "items through to payment, and to read the ledger for a company and a period.",
     )
     add_para(doc, "Partners and products — ZEVO_MD", bold=True, space_after=4)
     add_para(
@@ -293,14 +291,15 @@ def main() -> None:
         "A complete reading of one business event uses more than one service. The operational "
         "document comes from purchasing or sales, the partner and product from master data, "
         "the plant and company from the organization service, and the financial effect from "
-        "the general ledger. The application joins those results itself. Section 9 lists the keys.",
+        "the general ledger. The application joins those results itself. Section 9 lists the keys. "
+        "The trial balance is a separate standard service, described in section 8.6.",
     )
 
     # 3. Service catalog
     doc.add_heading("3. Service catalog and base URLs", level=1)
     add_para(
         doc,
-        "Every ZEVO OData V4 service follows the same SAP Gateway Web API URL pattern. Replace "
+        "Every ZEVO OData V4 service follows the same SAP Gateway Web API URL pattern (the trial-balance service in the last row uses the V2 pattern shown in section 8.6). Replace "
         "{host}:{port} with your S/4HANA HTTPS endpoint (for example, 10.0.0.19:44300 on the CAL landscape).",
     )
     add_code(
@@ -341,12 +340,18 @@ def main() -> None:
                 "Enterprise structure nodes, assignment edges, language-dependent texts",
                 "Org hierarchy, Plant → CompanyCode mapping, sales/purchasing orgs",
             ],
+            [
+                "C_TRIALBALANCE_CDS (SAP standard, OData V2)",
+                "/sap/opu/odata/sap/C_TRIALBALANCE_CDS/",
+                "Trial balance by G/L account: starting, debit, credit, and ending balances",
+                "Balance reporting and reconciliation (section 8.6)",
+            ],
         ],
     )
     add_para(
         doc,
         "Always read {base}/$metadata at onboarding or after a system upgrade to verify the exact "
-        "entity sets, property names, key fields, and navigations exposed on the target S/4HANA release.",
+        "entity sets, property names, key fields, and navigations exposed on the target system.",
     )
 
     # 3. HTTP, Auth, Headers
@@ -399,7 +404,7 @@ def main() -> None:
             "Always pass $top (recommended 500–1000 rows per page). Check the JSON response for @odata.nextLink; if present, follow it verbatim until it is absent.",
             "If driving pagination manually with $skip and $top, always include a deterministic $orderby on the entity key or LastChangeDateTime so rows do not shift between pages.",
             "On ZEVO_GENERALLEDGER / GLAccountLineItem, always filter by CompanyCode, FiscalYear, SourceLedger (e.g. '0L'), and a date range (PostingDate or LastChangeDateTime).",
-            "On ZEVO_GENERALLEDGER / GLAccountBalance (compat/s4-2023-fps02 only), pass P_FromPostingDate and P_ToPostingDate as parameters, then filter CompanyCode, Ledger, and FiscalYear. The entity has no date filter of its own.",
+            "For trial balances, call the standard V2 service C_TRIALBALANCE_CDS (section 8.6). It is not part of ZEVO_GENERALLEDGER.",
             "On ZEVO_C2P / GoodsMovementDocument and ZEVO_C2C / GoodsMovementDocument, the underlying CDS view has NO WHERE clause. Callers must supply a scenario filter: PurchaseOrder ne '' for C2P, or DeliveryDocument ne '' / SalesOrder ne '' / GoodsMovementType eq '601' for C2C.",
             "On ZEVO_C2C / SalesDocumentItem and SalesDocumentScheduleLine, filter SDDocumentCategory eq 'C' to restrict results to sales orders.",
             "On ZEVO_C2P / PurchaseOrderHistory, filter PurchasingHistoryDocumentType ('1' = goods receipt, '2' = invoice receipt) before expanding _GoodsMovement or _SupplierInvoice.",
@@ -485,13 +490,11 @@ def main() -> None:
         doc,
         ["Entity set", "Navigations ($expand)", "Caller notes"],
         [
-            ["GLAccountLineItem", "_CompanyCode, _GLAccount, _Ledger, _SourceLedger, _AccountingDocType, _HouseBank", "Key uses SourceLedger. Always filter CompanyCode, FiscalYear, SourceLedger, date. CostCenter and ProfitCenter are fields only (no $expand)."],
+            ["GLAccountLineItem", "_CompanyCode, _GLAccount, _Ledger, _AccountingDocType, _HouseBank", "Key uses SourceLedger. Always filter CompanyCode, FiscalYear, SourceLedger, date. CostCenter and ProfitCenter are fields only (no $expand)."],
             ["CompanyCode", "—", "FI-local company master."],
             ["GLAccount", "—", "Keys include CompanyCode + ChartOfAccounts + GLAccount."],
             ["CostCenter / ProfitCenter", "—", "Separate lookup (time-dependent keys)."],
-            ["Ledger", "—", "Leading-ledger master. Expand _Ledger from the line. Does not resolve extension ledgers."],
-            ["LedgerSourceLedger", "—", "Source-ledger master (I_LedgerSourceLedger). Expand _SourceLedger from the line when SourceLedger is an extension ledger."],
-            ["GLAccountBalance (compat/s4-2023-fps02 only)", "_CompanyCode, _SourceLedger, _GLAccount", "Trial balance from I_GLAcctBalanceCube. Passes P_FromPostingDate and P_ToPostingDate. Returns debit and credit sums by company, ledger, source ledger, account, and period. Ending balance is not exposed."],
+            ["Ledger", "—", "Ledger master. Expand _Ledger from the line."],
             ["AccountingDocType / HouseBank", "—", "FI reference masters."],
         ],
     )
@@ -522,6 +525,33 @@ def main() -> None:
     bullet(doc, "Language texts always use generic _Text: $expand=_Text($filter=Language eq 'E').")
     bullet(doc, "Plant → CompanyCode resolution: GET {org}/Plant?$expand=_ValuationArea($expand=_CompanyCode).")
 
+    doc.add_heading("8.6 C_TRIALBALANCE_CDS (trial balance, SAP standard, OData V2)", level=2)
+    add_para(
+        doc,
+        "SAP's released trial-balance service. It is an OData V2 service, not a ZEVO service, and "
+        "it is not an entity of ZEVO_GENERALLEDGER. The data is the G/L account balance cube for the "
+        "company code and ledger, with starting, debit, credit, and ending balances.",
+    )
+    add_code(
+        doc,
+        "https://{host}:{port}/sap/opu/odata/sap/C_TRIALBALANCE_CDS/C_TRIALBALANCE("
+        "P_FromPostingDate=datetime'2026-01-01T00:00:00',P_ToPostingDate=datetime'2026-12-31T00:00:00')/Results"
+        "?$filter=Ledger eq '0L' and CompanyCode eq '1710'"
+        "&$select=CompanyCode,GLAccount,StartingBalanceAmtInCoCodeCrcy,DebitAmountInCoCodeCrcy,"
+        "CreditAmountInCoCodeCrcy,EndingBalanceAmtInCoCodeCrcy&$format=json",
+    )
+    numbered(
+        doc,
+        [
+            "Pass P_FromPostingDate and P_ToPostingDate as datetime literals in the entity path. The result set is read through /Results.",
+            "Filter at least Ledger and CompanyCode. Without a filter the call can time out.",
+            "Always send an explicit $select aggregation (for example CompanyCode, GLAccount, and the balance measures). Without it, the server can run into a timeout.",
+            "Credits are returned as negative numbers, so the ending balance of a line is starting balance plus debit plus credit.",
+            "Each row is one G/L account. The ending balances of all accounts in a company and ledger sum to 0.00 when the books balance; use that as a check.",
+            "The entity key in the response is an internal identifier. Use the $select aggregation for totals rather than reading rows one by one.",
+        ],
+    )
+
     # 8. Cross-service joins
     doc.add_heading("9. Cross-service joins (client-side)", level=1)
     add_para(
@@ -545,20 +575,24 @@ def main() -> None:
         ],
     )
 
-    # 9. Release and compatibility differences
-    doc.add_heading("10. Release and branch compatibility differences", level=1)
+    # 10. Release scope
+    doc.add_heading("10. Release scope and differences", level=1)
     add_para(
         doc,
-        "Field availability depends on the S/4HANA release and the Git branch deployed to the target "
-        "system. Callers should inspect $metadata or keep optional fields nullable.",
+        "This guide describes the full ZEVO stack on branch main, on SAP S/4HANA 2025. "
+        "Check $metadata on the system before relying on a field.",
     )
     add_table(
         doc,
-        ["Branch / Target", "Key differences a caller must expect"],
+        ["Item", "What a caller can expect"],
         [
-            ["main (S/4HANA 2025)", "Fullest field list across all 5 services. ZEVO_FI_GLAcctLineItem has the baseline 47-field projection (pending activation test of the extended fields)."],
-            ["compat/s4-2023 (S4CORE 108)", "MD BP roles use slimmer I_BusinessPartnerCustomer/Supplier. C2C omits $expand=_SoldToParty on SalesContract/SalesDocumentItem/BillingDocumentItem. Billing uses BasicDEX (no CreatedByUser). PR item omits 108-missing qty/block/quota fields."],
-            ["compat/s4-2023-fps02 (2023 FPS02)", "Additionally omits ReferenceDocumentItem on PurchaseOrderHistory, and RequestedQuantity / BaseUnit on PurchaseRequisitionItem. ZEVO_FI_GLAcctLineItem exposes 17 extra fields (reversal, item text, assignment, value date, asset, product, sales & invoice reference) and omits ProfitabilitySegment. Adds GLAccountBalance (trial balance) on the same line, not yet on other releases."],
+            ["Purchase order history", "Full DEX field list, including ReferenceDocumentItem."],
+            ["Purchase requisition item", "Full DEX field list, including RequestedQuantity and BaseUnit."],
+            ["Business partner roles", "Full DEX roles from I_BusinessPartnerCustomerDEX and I_BusinessPartnerSupplierDEX. Use ZEVO_MD for the full partner."],
+            ["Sales contract, sales-order item, schedule line", "Organization and partner fields are included. $expand=_SoldToParty is available on the sales documents."],
+            ["Billing document item", "I_BillingDocumentItemDEX, including CreatedByUser."],
+            ["GL line items (ZEVO_FI_GLAcctLineItem)", "Baseline 47-field projection of I_GLAccountLineItemRawData. Reversal, item text, asset, product, and sales fields are not exposed yet."],
+            ["Trial balance (C_TRIALBALANCE_CDS)", "Standard SAP service, OData V2. Path /sap/opu/odata/sap/C_TRIALBALANCE_CDS/."],
         ],
     )
 
@@ -585,7 +619,7 @@ def main() -> None:
             "Fetch {base}/$metadata for each service you plan to call and confirm all required entity sets and fields exist on the target release.",
             "Configure HTTPS, authentication, sap-client, and Accept: application/json.",
             "Enforce $top and @odata.nextLink (or $orderby + $skip) on every collection call.",
-            "Apply mandatory scope filters on GLAccountLineItem, GLAccountBalance, and GoodsMovementDocument.",
+            "Apply mandatory scope filters on GLAccountLineItem and GoodsMovementDocument.",
             "Persist delta watermarks per entity set and upsert by OData key fields.",
             "Implement client-side joins across bindings using the key matrix in Section 9.",
         ],
