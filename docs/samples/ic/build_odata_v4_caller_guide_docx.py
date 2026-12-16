@@ -399,7 +399,7 @@ def main() -> None:
             "Always pass $top (recommended 500–1000 rows per page). Check the JSON response for @odata.nextLink; if present, follow it verbatim until it is absent.",
             "If driving pagination manually with $skip and $top, always include a deterministic $orderby on the entity key or LastChangeDateTime so rows do not shift between pages.",
             "On ZEVO_GENERALLEDGER / GLAccountLineItem, always filter by CompanyCode, FiscalYear, SourceLedger (e.g. '0L'), and a date range (PostingDate or LastChangeDateTime).",
-            "On ZEVO_GENERALLEDGER / GLAccountBalance (compat/s4-2023-fps02 only), pass P_FromPostingDate and P_ToPostingDate as parameters, then filter CompanyCode, Ledger, and FiscalYear. The entity has no date filter of its own.",
+            "For trial-balance extraction (opening, period, and ending balances), call SAP's standard C_TrialBalance service (C_TRIALBALANCE_CDS) with P_FromPostingDate, P_ToPostingDate, Ledger, CompanyCode, and an explicit $select aggregation.",
             "On ZEVO_C2P / GoodsMovementDocument and ZEVO_C2C / GoodsMovementDocument, the underlying CDS view has NO WHERE clause. Callers must supply a scenario filter: PurchaseOrder ne '' for C2P, or DeliveryDocument ne '' / SalesOrder ne '' / GoodsMovementType eq '601' for C2C.",
             "On ZEVO_C2C / SalesDocumentItem and SalesDocumentScheduleLine, filter SDDocumentCategory eq 'C' to restrict results to sales orders.",
             "On ZEVO_C2P / PurchaseOrderHistory, filter PurchasingHistoryDocumentType ('1' = goods receipt, '2' = invoice receipt) before expanding _GoodsMovement or _SupplierInvoice.",
@@ -491,7 +491,6 @@ def main() -> None:
             ["CostCenter / ProfitCenter", "—", "Separate lookup (time-dependent keys)."],
             ["Ledger", "—", "Leading-ledger master. Expand _Ledger from the line. Does not resolve extension ledgers."],
             ["LedgerSourceLedger", "—", "Source-ledger master (I_LedgerSourceLedger). Expand _SourceLedger from the line when SourceLedger is an extension ledger."],
-            ["GLAccountBalance (compat/s4-2023-fps02 only)", "_CompanyCode, _SourceLedger, _GLAccount", "Trial balance from I_GLAcctBalanceCube. Passes P_FromPostingDate and P_ToPostingDate. Returns debit and credit sums by company, ledger, source ledger, account, and period. Ending balance is not exposed."],
             ["AccountingDocType / HouseBank", "—", "FI reference masters."],
         ],
     )
@@ -558,7 +557,7 @@ def main() -> None:
         [
             ["main (S/4HANA 2025)", "Fullest field list across all 5 services. ZEVO_FI_GLAcctLineItem has the baseline 47-field projection (pending activation test of the extended fields)."],
             ["compat/s4-2023 (S4CORE 108)", "MD BP roles use slimmer I_BusinessPartnerCustomer/Supplier. C2C omits $expand=_SoldToParty on SalesContract/SalesDocumentItem/BillingDocumentItem. Billing uses BasicDEX (no CreatedByUser). PR item omits 108-missing qty/block/quota fields."],
-            ["compat/s4-2023-fps02 (2023 FPS02)", "Additionally omits ReferenceDocumentItem on PurchaseOrderHistory, and RequestedQuantity / BaseUnit on PurchaseRequisitionItem. ZEVO_FI_GLAcctLineItem exposes 17 extra fields (reversal, item text, assignment, value date, asset, product, sales & invoice reference) and omits ProfitabilitySegment. Adds GLAccountBalance (trial balance) on the same line, not yet on other releases."],
+            ["compat/s4-2023-fps02 (2023 FPS02)", "Additionally omits ReferenceDocumentItem on PurchaseOrderHistory, and RequestedQuantity / BaseUnit on PurchaseRequisitionItem. ZEVO_FI_GLAcctLineItem exposes 17 extra fields (reversal, item text, assignment, value date, asset, product, sales & invoice reference) and omits ProfitabilitySegment."],
         ],
     )
 
@@ -585,7 +584,7 @@ def main() -> None:
             "Fetch {base}/$metadata for each service you plan to call and confirm all required entity sets and fields exist on the target release.",
             "Configure HTTPS, authentication, sap-client, and Accept: application/json.",
             "Enforce $top and @odata.nextLink (or $orderby + $skip) on every collection call.",
-            "Apply mandatory scope filters on GLAccountLineItem, GLAccountBalance, and GoodsMovementDocument.",
+            "Apply mandatory scope filters on GLAccountLineItem and GoodsMovementDocument.",
             "Persist delta watermarks per entity set and upsert by OData key fields.",
             "Implement client-side joins across bindings using the key matrix in Section 9.",
         ],
