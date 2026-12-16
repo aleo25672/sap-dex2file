@@ -41,6 +41,7 @@ Companion historically referenced as [`sap-dex2odata`](../sap-dex2odata); the ge
 | [Intercompany resale (Word)](docs/INTERCOMPANY_RESALE.docx) | Company 1710 sells TG11 to company 1010. Case 1 keeps the differences. Case 2 buys, then resells at 25.00 EUR |
 | [GL anomaly replication (Word)](docs/GL_ANOMALY_REPLICATION_GUIDE.docx) | How the posted company 1710 cases were created, from E01 through the purchase-to-pay faults |
 | [Open periods (Word)](docs/OPEN_PERIODS_GUIDE.docx) | Finance OB52, materials MMRV/MMPV, and the asset year for company codes 1710 and 1010 |
+| [OData V4 caller guide (Word)](docs/ODATA_V4_CALLER_GUIDE.docx) | What a calling application must do when using the ZEVO OData V4 Web APIs |
 | [Session readme](docs/README.md) | Use cases plus the live path from requisition 10001624 through invoice and payment |
 | [Source types](#source-types) | DEX / API CDS / Both (file report) |
 | [How delta works](#how-delta-works) | Timestamp delta for the **file** report (`ZEVO_DELTA`) |

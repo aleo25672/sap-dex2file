@@ -17,6 +17,7 @@ ZEVO writes one CDS view per file. The use cases show how to correlate those fil
 | Intercompany resale | [INTERCOMPANY_RESALE.docx](INTERCOMPANY_RESALE.docx) | Case 1 billing **90005786**. Case 2 sales order **6323**, billing **90005787** | Posted in SAP. No extract pack |
 | GL anomaly replication | [GL_ANOMALY_REPLICATION_GUIDE.docx](GL_ANOMALY_REPLICATION_GUIDE.docx) | Manual journals **100000001** through **100000022**, plus the purchase-to-pay faults | Posted in SAP. No extract pack |
 | Open periods | [OPEN_PERIODS_GUIDE.docx](OPEN_PERIODS_GUIDE.docx) | **OB52**, **MMRV** / **MMPV**, and the asset year for company codes **1710** and **1010** | Procedure used in this system |
+| OData V4 caller guide | [ODATA_V4_CALLER_GUIDE.docx](ODATA_V4_CALLER_GUIDE.docx) | Caller reference for **ZEVO_C2P**, **ZEVO_C2C**, **ZEVO_GENERALLEDGER**, **ZEVO_MD**, and **ZEVO_ORG** | Reference guide |
 
 The Word documents use the same 13 chapters: Purpose, Document flow, Business partner, Source document, Follow-on document, Goods movement, Invoice, Accounting, Quantity and amount reconciliation, Clearing, How the documents are correlated, Extract calls for this reference, and Sample-data files.
 
@@ -29,6 +30,7 @@ Download a document from GitHub while signed in to an account that can read this
 - https://github.com/aleo25672/sap-dex2file/blob/main/docs/INTERCOMPANY_RESALE.docx
 - https://github.com/aleo25672/sap-dex2file/blob/main/docs/GL_ANOMALY_REPLICATION_GUIDE.docx
 - https://github.com/aleo25672/sap-dex2file/blob/main/docs/OPEN_PERIODS_GUIDE.docx
+- https://github.com/aleo25672/sap-dex2file/blob/main/docs/ODATA_V4_CALLER_GUIDE.docx
 
 ### Contract to Payment
 
@@ -230,6 +232,7 @@ docs/REQUISITION_TO_PAYMENT_2.docx     Requisition to Payment 2, via contract 46
 docs/INTERCOMPANY_RESALE.docx          Company 1710 sells TG11 to company 1010, two scenarios
 docs/GL_ANOMALY_REPLICATION_GUIDE.docx How the posted company 1710 anomaly cases were created
 docs/OPEN_PERIODS_GUIDE.docx           Finance, materials, and asset periods for 1710 and 1010
+docs/ODATA_V4_CALLER_GUIDE.docx        Caller reference guide for the ZEVO OData V4 Web APIs
 docs/samples/c2p/                      Contract 4600000041 / PO 4500002146
 docs/samples/o2c/                      Sales order 6321
 docs/samples/r2o/                      Requisition 10001624 / PO 4500002147
