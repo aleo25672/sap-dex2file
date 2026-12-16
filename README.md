@@ -1164,6 +1164,8 @@ Typed **OData V4 Web API** for G/L journal lines (`I_GLAccountLineItemRawData`) 
 
 Eclipse / abapGit / ADT habits match **[C2P](#odata-v4-c2p-service-zevo_c2p)** (sections A–C). Use binding name **`ZEVO_GENERALLEDGER`** and activate all **`ZEVO_FI_*`** + the SRVD.
 
+> **Note — needs updates on other releases:** the extra GL line fields (reversal, item text, assignment, value date, asset, product, sales and invoice reference) were added on `compat/s4-2023-fps02` and have not been tested on this release. `ProfitabilitySegment` is removed on S/4HANA 2023 FPS02. Each release needs its own activation test before the field list is final.
+
 ### Entity sets (8)
 
 | Entity set (OData) | Z CDS (`ZEVO_FI_*`) | Source CDS |
