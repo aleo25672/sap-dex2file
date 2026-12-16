@@ -1166,11 +1166,15 @@ Eclipse / abapGit / ADT habits match **[C2P](#odata-v4-c2p-service-zevo_c2p)** (
 
 > **Note — needs updates on other releases:** `ZEVO_FI_GLAcctLineItem` on `compat/s4-2023-fps02` exposes 17 extra fields (reversal, item text, assignment, value date, asset, product, sales and invoice reference). `ProfitabilitySegment` is removed there because S/4HANA 2023 FPS02 does not have it. The other releases have not been checked, so this change has not been applied to them and each needs its own activation test before the field list is final.
 
-### Entity sets (8)
+> **Trial balance:** `GLAccountBalance` is on this branch only. It sums debit and credit from `I_GLAcctBalanceCube` by company, ledger, source ledger, account, and period. Ending balance is not exposed. The caller passes `P_FromPostingDate` and `P_ToPostingDate`.
+
+### Entity sets (10)
 
 | Entity set (OData) | Z CDS (`ZEVO_FI_*`) | Source CDS |
 |--------------------|---------------------|------------|
 | `GLAccountLineItem` | `ZEVO_FI_GLAcctLineItem` | `I_GLAccountLineItemRawData` |
+| `GLAccountBalance` | `ZEVO_FI_GLAcctBalance` | `I_GLAcctBalanceCube` |
+| `LedgerSourceLedger` | `ZEVO_FI_LedgerSourceLedger` | `I_LedgerSourceLedger` |
 | `CompanyCode` | `ZEVO_FI_CompanyCode` | `I_CompanyCode` |
 | `GLAccount` | `ZEVO_FI_GLAccount` | `I_GLAccount` |
 | `CostCenter` | `ZEVO_FI_CostCenter` | `I_CostCenter` |

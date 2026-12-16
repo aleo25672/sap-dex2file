@@ -18,6 +18,7 @@ This is **not** `ZEVO_C2P` (P2P graph) and **not** the V2 `ExtractCds` wrapper. 
 | Entity set | CDS view | Source CDS |
 |------------|----------|------------|
 | `GLAccountLineItem` | `ZEVO_FI_GLAcctLineItem` | `I_GLAccountLineItemRawData` |
+| `GLAccountBalance` | `ZEVO_FI_GLAcctBalance` | `I_GLAcctBalanceCube` (parameters `P_FromPostingDate`, `P_ToPostingDate`) |
 | `CompanyCode` | `ZEVO_FI_CompanyCode` | `I_CompanyCode` |
 | `GLAccount` | `ZEVO_FI_GLAccount` | `I_GLAccount` |
 | `CostCenter` | `ZEVO_FI_CostCenter` | `I_CostCenter` |
@@ -26,6 +27,8 @@ This is **not** `ZEVO_C2P` (P2P graph) and **not** the V2 `ExtractCds` wrapper. 
 | `LedgerSourceLedger` | `ZEVO_FI_LedgerSourceLedger` | `I_LedgerSourceLedger` |
 | `AccountingDocType` | `ZEVO_FI_AccountingDocType` | `I_AccountingDocumentType` |
 | `HouseBank` | `ZEVO_FI_HouseBank` | `I_HouseBank` |
+
+`GLAccountBalance` is the trial-balance extract. The caller passes `P_FromPostingDate` and `P_ToPostingDate`, then filters `CompanyCode`, `Ledger`, and `FiscalYear`. Debit and credit are summed by company, ledger, source ledger, account, and period. Ending balance is not in this entity: `I_GLAcctBalanceCube` needs a last-value aggregation on `FiscalPeriodDate`. Extension ledgers use `_SourceLedger`.
 
 ### Navigations from `GLAccountLineItem`
 
