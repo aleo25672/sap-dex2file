@@ -6,6 +6,7 @@ define service ZEVO_GENERALLEDGER {
   expose ZEVO_FI_CostCenter as CostCenter;
   expose ZEVO_FI_ProfitCenter as ProfitCenter;
   expose ZEVO_FI_Ledger as Ledger;
+  expose ZEVO_FI_LedgerSourceLedger as LedgerSourceLedger;
   expose ZEVO_FI_AccountingDocType as AccountingDocType;
   expose ZEVO_FI_HouseBank as HouseBank;
 }
