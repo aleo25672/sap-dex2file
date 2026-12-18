@@ -34,6 +34,7 @@ define view ZEVO_FI_GLAcctLineItem
       FunctionalArea,
       BusinessArea,
       Segment,
+      PartnerCompany,
       FinancialAccountType,
       AccountingDocumentType,
       PostingKey,
